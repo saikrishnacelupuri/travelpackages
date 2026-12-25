@@ -1,5 +1,5 @@
 // Flat poster illustrations, 300 x 400. Focal points sit mid-frame so wide crops still work.
-const SCENES = {
+export const SCENES = {
   backwaters: `
     <rect width="300" height="400" fill="#f6c667"/><circle cx="196" cy="150" r="42" fill="#fff0c4"/>
     <path d="M0 176q50-30 96-8t100-10 104 6v60H0z" fill="#6fa287"/>
@@ -61,7 +61,4 @@ const SCENES = {
     <path d="M84 312q70 22 142-6-10 30-26 32h-86q-22-4-30-26z" fill="#6b2d2a"/><path d="M150 316v-74" stroke="#1b2347" stroke-width="4"/><path d="M152 244q50 28 56 60-32 8-56 6z" fill="#fff0cf"/>`,
 };
 
-function sceneMarkup(pkg) {
-  if (pkg.image) return `<img src="${esc(pkg.image)}" alt="${esc(pkg.title)}">`;
-  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[pkg.scene] || SCENES.beach}</svg>`;
-}
+export type SceneName = keyof typeof SCENES;

@@ -1,13 +1,32 @@
+import type { SceneName } from "./scenes";
+
+export interface Trip {
+  id: string;
+  title: string;
+  place: string;
+  region: string;
+  nights: number;
+  price: number;
+  scene: SceneName;
+  image: string;
+  reel: string;
+  dates: string;
+  summary: string;
+  itinerary: [title: string, detail: string][];
+  included: string[];
+  excluded: string[];
+}
+
 // SAMPLE packages. Replace the prices, itineraries and inclusions with your own.
 //
-// id      used in the page link: package.html?id=kerala (unique, no spaces)
+// id      used in the page link: /trips/kerala (unique, no spaces)
 // region  any name you like; the region filter is built from these
 // price   starting price per person, a plain number (shown as "From")
 // dates   when it runs, e.g. "Private trip, any day of the year"
 // reel    optional link to the Instagram reel or post about this trip
 // scene   built-in illustration: backwaters, mountains, desert, beach, terraces, skyline
-// image   optional photo that replaces the illustration, e.g. "images/kerala.jpg"
-const PACKAGES = [
+// image   optional photo that replaces the illustration, e.g. "/images/kerala.jpg" (put the file in public/images)
+export const PACKAGES: Trip[] = [
   {
     id: "morocco", title: "Morocco", place: "Marrakech, Atlas Mountains, Agafay", region: "Africa",
     nights: 3, price: 229, scene: "desert", image: "", reel: "", dates: "Private trip, any day of the year",
