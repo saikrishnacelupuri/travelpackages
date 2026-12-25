@@ -1,36 +1,10 @@
-import type { SceneName } from "./scenes";
+import type { Trip } from "./types";
 
-export interface Trip {
-  id: string;
-  title: string;
-  place: string;
-  region: string;
-  nights: number;
-  price: number;
-  scene: SceneName;
-  image: string;
-  reels: string[];
-  dates: string;
-  summary: string;
-  itinerary: [title: string, detail: string][];
-  included: string[];
-  excluded: string[];
-}
-
-// SAMPLE packages. Replace the prices, itineraries and inclusions with your own.
-//
-// id      used in the page link: /trips/kerala (unique, no spaces)
-// region  any name you like; the region filter is built from these
-// price   starting price per person, a plain number (shown as "From")
-// dates   when it runs, e.g. "Private trip, any day of the year"
-// reels   Instagram reel links that play on the trip page and home page,
-//         e.g. ["https://www.instagram.com/reel/ABC123/", "https://www.instagram.com/reel/DEF456/"]
-// scene   built-in illustration: backwaters, mountains, desert, beach, terraces, skyline
-// image   optional photo that replaces the illustration, e.g. "/images/kerala.jpg" (put the file in public/images)
-export const PACKAGES: Trip[] = [
+// Shown only until a database is connected, and labelled as examples on the site.
+export const SAMPLES: Trip[] = [
   {
-    id: "morocco", title: "Morocco", place: "Marrakech, Atlas Mountains, Agafay", region: "Africa",
-    nights: 3, price: 229, scene: "desert", image: "", reels: [], dates: "Private trip, any day of the year",
+    seller: null, slug: "morocco", title: "Morocco", place: "Marrakech, Atlas Mountains, Agafay", region: "Africa",
+    nights: 3, price: 229, scene: "desert", reels: [], dates: "Private trip, any day of the year",
     summary: "Marrakech's souks, a day in the Atlas and a night in the Agafay desert.",
     itinerary: [
       ["Arrive in Marrakech", "Airport pickup, then dinner near Jemaa el-Fnaa square."],
@@ -42,8 +16,8 @@ export const PACKAGES: Trip[] = [
     excluded: ["Flights", "Travel insurance", "Lunch"],
   },
   {
-    id: "algarve", title: "Algarve", place: "Lagos, Benagil, Faro", region: "Europe",
-    nights: 4, price: 319, scene: "beach", image: "", reels: [], dates: "Private trip, April to October",
+    seller: null, slug: "algarve", title: "Algarve", place: "Lagos, Benagil, Faro", region: "Europe",
+    nights: 4, price: 319, scene: "beach", reels: [], dates: "Private trip, April to October",
     summary: "Golden cliffs, sea caves and long lunches on Portugal's south coast.",
     itinerary: [
       ["Arrive in Faro", "Airport pickup and transfer to Lagos."],
@@ -56,8 +30,8 @@ export const PACKAGES: Trip[] = [
     excluded: ["Flights", "Travel insurance", "Lunch and dinner"],
   },
   {
-    id: "kerala", title: "Kerala", place: "Kochi, Munnar, Alleppey", region: "Asia",
-    nights: 5, price: 389, scene: "backwaters", image: "", reels: [], dates: "Private trip, any day of the year",
+    seller: null, slug: "kerala", title: "Kerala", place: "Kochi, Munnar, Alleppey", region: "Asia",
+    nights: 5, price: 389, scene: "backwaters", reels: [], dates: "Private trip, any day of the year",
     summary: "Tea hills first, then a night on a houseboat drifting through the backwaters.",
     itinerary: [
       ["Arrive in Kochi", "Airport pickup and an evening walk past the fishing nets at Fort Kochi."],
@@ -71,8 +45,8 @@ export const PACKAGES: Trip[] = [
     excluded: ["Flights", "Entry tickets", "Lunch and dinner on land"],
   },
   {
-    id: "dubai", title: "Dubai", place: "Downtown, Marina, Abu Dhabi", region: "Middle East",
-    nights: 4, price: 549, scene: "skyline", image: "", reels: [], dates: "Private trip, any day of the year",
+    seller: null, slug: "dubai", title: "Dubai", place: "Downtown, Marina, Abu Dhabi", region: "Middle East",
+    nights: 4, price: 549, scene: "skyline", reels: [], dates: "Private trip, any day of the year",
     summary: "The skyline, the old souks, a desert evening and a day in Abu Dhabi.",
     itinerary: [
       ["Arrive in Dubai", "Transfer to your hotel and an evening dhow cruise."],
@@ -85,8 +59,8 @@ export const PACKAGES: Trip[] = [
     excluded: ["Flights", "Visa fees", "Tourism tax paid at the hotel"],
   },
   {
-    id: "bali", title: "Bali", place: "Ubud, Kintamani, Seminyak", region: "Asia",
-    nights: 6, price: 479, scene: "terraces", image: "", reels: [], dates: "Private trip, any day of the year",
+    seller: null, slug: "bali", title: "Bali", place: "Ubud, Kintamani, Seminyak", region: "Asia",
+    nights: 6, price: 479, scene: "terraces", reels: [], dates: "Private trip, any day of the year",
     summary: "Rice terraces and temples around Ubud, then slow days by the sea.",
     itinerary: [
       ["Arrive in Bali", "Airport pickup and drive to Ubud."],
@@ -101,8 +75,8 @@ export const PACKAGES: Trip[] = [
     excluded: ["Flights", "Visa on arrival", "Travel insurance"],
   },
   {
-    id: "ladakh", title: "Ladakh", place: "Leh, Nubra, Pangong", region: "Asia",
-    nights: 6, price: 449, scene: "mountains", image: "", reels: [], dates: "Private trip, June to September",
+    seller: null, slug: "ladakh", title: "Ladakh", place: "Leh, Nubra, Pangong", region: "Asia",
+    nights: 6, price: 449, scene: "mountains", reels: [], dates: "Private trip, June to September",
     summary: "High passes, cold desert dunes and a lake that changes colour through the day.",
     itinerary: [
       ["Arrive in Leh", "A full rest day to adjust to the altitude."],

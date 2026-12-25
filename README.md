@@ -1,6 +1,6 @@
 # travelpackages
 
-A link-in-bio website for travel businesses that sell through Instagram. Followers browse trips, read the day-by-day plan, and send their dates as an Instagram DM. Built with Next.js and [Arc](https://github.com/kuratlielia/uiarc) components.
+A marketplace where UK travel businesses list their packages with Instagram reels. Travellers browse, then message the seller on Instagram, WhatsApp or email. Built with Next.js, [Clerk](https://clerk.com), Postgres and [Arc](https://github.com/kuratlielia/uiarc) components.
 
 ## Run it
 
@@ -9,20 +9,28 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Without the settings below, the site shows example packages and selling is off.
 
-## Set it up for a business
+## Turn on selling
 
-1. **Business details:** set the name, Instagram username and currency in `lib/site.ts`. WhatsApp and email are optional extras. Enquiries stay off until you add at least one of the three.
-2. **Trips:** edit `lib/packages.ts`. The trips there are samples, so replace the prices and plans before going live.
-3. **Photos and reels:** put a photo in `public/images/` and set `image: "/images/your-photo.jpg"`. Without a photo, the trip shows its illustration. Paste Instagram links into `reels` to play them on the trip page and home page. The account and reel must be public, with embedding allowed in Instagram's settings.
-4. **Colours and fonts:** change the settings at the top of `app/globals.css`.
+Copy `.env.example` to `.env.local` and fill it in, or add the same variables in Vercel:
 
-## How Instagram enquiries work
+- `DATABASE_URL`: any Postgres database. `npm run build` creates the tables; for local work run `npm run migrate` with the variable set.
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: from the Clerk Dashboard.
 
-Instagram doesn't let a website fill in a DM. The site writes the message, copies it, and opens the chat, where the visitor pastes it and presses send. Nothing is stored on the site.
+To make someone an admin, set their public metadata in the Clerk Dashboard to `{"role": "admin"}`. They can then approve packages at `/admin`.
 
-Each trip has its own link, such as `/trips/morocco`, with a preview image for chats.
+## How it works
+
+- Sellers sign up at `/sell`, add their business details, then their packages.
+- A package is public only after an admin approves it. Editing it, or changing business details, sends it back for approval.
+- Each seller has a page at `/sellers/their-instagram-name` to link from their bio.
+- Instagram doesn't let a website fill in a DM, so the site copies the message for the traveller to paste. Enquiries aren't stored.
+- Deleting a user in Clerk doesn't remove their packages. Take those down in `/admin`.
+
+## Change the look and wording
+
+The site name, intro and regions are in `lib/site.ts`. Colours and fonts are at the top of `app/globals.css`.
 
 ## Components
 

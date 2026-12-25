@@ -1,17 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/arc/badge/badge";
 import { Button } from "@/components/arc/button/button";
 import { ChipGroup } from "@/components/arc/chip-group/chip-group";
 import { EmptyState } from "@/components/arc/empty-state/empty-state";
 import { SearchField } from "@/components/arc/search-field/search-field";
 import { Select } from "@/components/arc/select/select";
 import { money } from "@/lib/format";
-import { PACKAGES, type Trip } from "@/lib/packages";
-import { SITE } from "@/lib/site";
-import { Scene } from "./scene";
+import { REGIONS, SITE } from "@/lib/site";
+import type { Trip } from "@/lib/types";
+import { TripGrid } from "./trip-grid";
 
 const ANY = "any";
 const NONE = { q: "", region: "", length: ANY, budget: ANY, sort: ANY };
@@ -28,15 +26,14 @@ const SORTS: Record<string, { label: string; compare: (a: Trip, b: Trip) => numb
   shortest: { label: "Shortest trip", compare: (a, b) => a.nights - b.nights },
 };
 
-const REGIONS = [...new Set(PACKAGES.map((t) => t.region))];
 const LENGTH_OPTIONS = [{ value: ANY, label: "Any length" }, ...Object.entries(LENGTHS).map(([value, l]) => ({ value, label: l.label }))];
 const BUDGET_OPTIONS = [{ value: ANY, label: "Any budget" }, ...SITE.budgets.map((n) => ({ value: String(n), label: `Up to ${money(n)}` }))];
-const SORT_OPTIONS = [{ value: ANY, label: "Our order" }, ...Object.entries(SORTS).map(([value, s]) => ({ value, label: s.label }))];
+const SORT_OPTIONS = [{ value: ANY, label: "Newest first" }, ...Object.entries(SORTS).map(([value, s]) => ({ value, label: s.label }))];
 
-function filterTrips(f: Filters) {
+function filterTrips(trips: Trip[], f: Filters) {
   const q = f.q.trim().toLowerCase();
-  const found = PACKAGES.filter((t) =>
-    (!q || `${t.title} ${t.place} ${t.region} ${t.summary}`.toLowerCase().includes(q)) &&
+  const found = trips.filter((t) =>
+    (!q || `${t.title} ${t.place} ${t.region} ${t.summary} ${t.seller?.name ?? ""}`.toLowerCase().includes(q)) &&
     (!f.region || t.region === f.region) &&
     (f.length === ANY || LENGTHS[f.length].test(t.nights)) &&
     (f.budget === ANY || t.price <= Number(f.budget)));
@@ -59,7 +56,7 @@ function filtersFromUrl(): Filters {
   };
 }
 
-export function TripList() {
+export function TripList({ trips: all }: { trips: Trip[] }) {
   const [filters, setFilters] = useState<Filters>(NONE);
   const [open, setOpen] = useState(false);
 
@@ -79,14 +76,15 @@ export function TripList() {
     window.history.replaceState(null, "", params.size ? `?${params}` : window.location.pathname);
   }
 
-  const trips = filterTrips(filters);
+  const trips = filterTrips(all, filters);
+  const regions = REGIONS.filter((region) => region === filters.region || all.some((t) => t.region === region));
 
   return (
     <>
-      <search className="filters" aria-label="Filter trips">
+      <search className="filters" aria-label="Filter packages">
         <div className="wrap">
           <div className="find">
-            <SearchField label="Search" placeholder="Morocco, beach, desert" value={filters.q} onValueChange={(q) => update({ q })} />
+            <SearchField label="Search" placeholder="Morocco, beach, seller" value={filters.q} onValueChange={(q) => update({ q })} />
             <Button className="more" variant="secondary" size="lg" aria-expanded={open} aria-controls="more-filters" onClick={() => setOpen(!open)}>Filters</Button>
           </div>
           <div id="more-filters" className="selects" data-open={open}>
@@ -94,28 +92,16 @@ export function TripList() {
             <Select label="Budget per person" options={BUDGET_OPTIONS} value={filters.budget} onValueChange={(budget) => update({ budget })} />
             <Select label="Sort by" options={SORT_OPTIONS} value={filters.sort} onValueChange={(sort) => update({ sort })} />
           </div>
-          <ChipGroup className="regions" label="Region" options={REGIONS.map((r) => ({ value: r, label: r }))} value={filters.region ? [filters.region] : []} onValueChange={([region = ""]) => update({ region })} />
+          <ChipGroup className="regions" label="Region" options={regions.map((r) => ({ value: r, label: r }))} value={filters.region ? [filters.region] : []} onValueChange={([region = ""]) => update({ region })} />
         </div>
       </search>
 
       <div className="wrap results">
-        <h2 aria-live="polite">{trips.length} {trips.length === 1 ? "trip" : "trips"}</h2>
-        {trips.length === 0 && (
-          <EmptyState title="No trips match" description="Try a different place, length or budget." action={<Button onClick={() => update(NONE)}>Clear filters</Button>} />
-        )}
-        <ul className="grid">
-          {trips.map((trip) => (
-            <li key={trip.id}>
-              <Link className="card" href={`/trips/${trip.id}`}>
-                <div className="poster"><Scene trip={trip} /></div>
-                <div className="card-title"><h3>{trip.title}</h3><Badge size="lg">{`${trip.nights} nights`}</Badge></div>
-                <p className="place">{trip.place}</p>
-                <p className="summary">{trip.summary}</p>
-                <p className="meta"><span>From <strong>{money(trip.price)}</strong> per person</span><span className="dates">{trip.dates}</span></p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <h2 aria-live="polite">{trips.length} {trips.length === 1 ? "package" : "packages"}</h2>
+        {trips.length === 0 && (all.length
+          ? <EmptyState title="No packages match" description="Try a different place, length or budget." action={<Button onClick={() => update(NONE)}>Clear filters</Button>} />
+          : <EmptyState title="No packages yet" description="New packages appear here once they're approved." />)}
+        <TripGrid trips={trips} />
       </div>
     </>
   );

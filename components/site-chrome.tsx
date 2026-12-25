@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { SITE, igUser } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export function SiteHeader() {
   return (
     <header className="top">
       <div className="wrap">
         <Link className="brand" href="/">{SITE.name}</Link>
-        {igUser && <a href={`https://www.instagram.com/${encodeURIComponent(igUser)}/`}>@{igUser}</a>}
+        <nav aria-label="Main"><Link href="/sell">Sell your packages</Link></nav>
       </div>
     </header>
   );
@@ -17,7 +17,7 @@ export function SiteFooter() {
     <footer className="foot">
       <div className="wrap">
         <span>{SITE.name}</span>
-        <span>Prices are starting prices and are confirmed when you book.</span>
+        <span>You book and pay with the seller, not with us. Check their terms and financial protection first.</span>
       </div>
     </footer>
   );

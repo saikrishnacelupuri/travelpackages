@@ -1,23 +1,13 @@
-// Everything that changes from one business to the next. Edit this file first.
 export const SITE = {
   name: "Travel Packages",
-  heading: "Holidays planned day by day",
-  intro: "Pick a trip, read the full plan, then message us your dates.",
-
-  // Instagram username without the @. Enquiries open a DM to this account.
-  instagram: "",
-  // Optional extras. WhatsApp: country code then number, digits only, e.g. "447700900123"
-  whatsapp: "",
-  email: "",
-
+  heading: "Holidays from UK travel sellers",
+  intro: "Browse packages, watch the reels, then message the seller directly.",
   currency: "GBP",
   locale: "en-GB",
   // Steps in the budget filter, per person
-  budgets: [250, 500, 750],
+  budgets: [250, 500, 750, 1000],
 };
 
-// Accept "name", "@name" or a pasted profile link.
-export const igUser = SITE.instagram.trim()
-  .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "")
-  .replace(/^@/, "")
-  .replace(/[/?].*$/, "");
+export const REGIONS = ["UK and Ireland", "Europe", "Africa", "Middle East", "Asia", "North America", "South America", "Caribbean", "Oceania"];
+
+export const instagramUrl = (handle: string) => `https://www.instagram.com/${encodeURIComponent(handle)}/`;
