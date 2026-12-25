@@ -13,6 +13,10 @@ Without the settings below, the site shows example packages and selling is off.
 
 ## Turn on selling
 
+Selling is off for now: the site is deployed without a database, so it shows example packages.
+
+To open it, create a D1 database, uncomment `d1_databases` in `wrangler.jsonc` with its ID, and run `npm run migrate`. Then add Clerk's secret key as below.
+
 Clerk handles sign-in and Cloudflare D1 holds the packages. The site's public Clerk key is in `.env`.
 
 - **On Cloudflare:** add `CLERK_SECRET_KEY` as a secret on the `travelpackages` Worker.
@@ -41,6 +45,6 @@ The site name, intro and regions are in `lib/site.ts`. Colours and fonts are at 
 The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare), set up in `wrangler.jsonc`. In Cloudflare, connect this repository to the `travelpackages` Worker with:
 
 - Build command: `npm run build:cloudflare`
-- Deploy command: `npm run deploy`, which also updates the database tables
+- Deploy command: `npm run deploy`
 
 `npm run preview` runs the Cloudflare version on your computer.

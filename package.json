@@ -9,8 +9,8 @@
     "build:cloudflare": "opennextjs-cloudflare build",
     "migrate:local": "wrangler d1 migrations apply DB --local",
     "migrate": "wrangler d1 migrations apply DB --remote",
-    "preview": "npm run build:cloudflare && npm run migrate:local && wrangler dev",
-    "deploy": "npm run migrate && opennextjs-cloudflare deploy"
+    "preview": "npm run build:cloudflare && wrangler dev",
+    "deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.15.3",
