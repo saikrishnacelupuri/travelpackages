@@ -1,14 +1,43 @@
 // SAMPLE packages. Replace the prices, itineraries and inclusions with your own.
 //
 // id      used in the page link: package.html?id=kerala (unique, no spaces)
-// region  "India" or "International" (drives the filter)
-// price   per person, a plain number
+// region  any name you like; the region filter is built from these
+// price   starting price per person, a plain number (shown as "From")
+// dates   when it runs, e.g. "Private trip, any day of the year"
+// reel    optional link to the Instagram reel or post about this trip
 // scene   built-in illustration: backwaters, mountains, desert, beach, terraces, skyline
 // image   optional photo that replaces the illustration, e.g. "images/kerala.jpg"
 const PACKAGES = [
   {
-    id: "kerala", title: "Kerala", place: "Kochi, Munnar, Alleppey", region: "India",
-    nights: 5, price: 24500, scene: "backwaters", image: "",
+    id: "morocco", title: "Morocco", place: "Marrakech, Atlas Mountains, Agafay", region: "Africa",
+    nights: 3, price: 229, scene: "desert", image: "", reel: "", dates: "Private trip, any day of the year",
+    summary: "Marrakech's souks, a day in the Atlas and a night in the Agafay desert.",
+    itinerary: [
+      ["Arrive in Marrakech", "Airport pickup, then dinner near Jemaa el-Fnaa square."],
+      ["Marrakech", "Bahia Palace, the souks and the Koutoubia gardens with a local guide."],
+      ["Atlas and Agafay", "Morning in the Ourika valley, then a camel ride and a night in a desert camp."],
+      ["Departure", "Breakfast at camp and transfer to Marrakech airport."],
+    ],
+    included: ["2 riad nights and 1 desert camp night", "Breakfast and dinner", "Private car and driver", "Airport transfers"],
+    excluded: ["Flights", "Travel insurance", "Lunch"],
+  },
+  {
+    id: "algarve", title: "Algarve", place: "Lagos, Benagil, Faro", region: "Europe",
+    nights: 4, price: 319, scene: "beach", image: "", reel: "", dates: "Private trip, April to October",
+    summary: "Golden cliffs, sea caves and long lunches on Portugal's south coast.",
+    itinerary: [
+      ["Arrive in Faro", "Airport pickup and transfer to Lagos."],
+      ["Lagos", "Ponta da Piedade cliffs, then the afternoon on Dona Ana beach."],
+      ["Benagil", "Boat trip along the sea caves and a stop in Carvoeiro."],
+      ["Sagres", "Drive to the cape at the south-west tip of Europe for sunset."],
+      ["Departure", "A walk around Faro old town, then airport transfer."],
+    ],
+    included: ["4 hotel nights", "Daily breakfast", "Benagil boat trip", "Private car for day trips"],
+    excluded: ["Flights", "Travel insurance", "Lunch and dinner"],
+  },
+  {
+    id: "kerala", title: "Kerala", place: "Kochi, Munnar, Alleppey", region: "Asia",
+    nights: 5, price: 389, scene: "backwaters", image: "", reel: "", dates: "Private trip, any day of the year",
     summary: "Tea hills first, then a night on a houseboat drifting through the backwaters.",
     itinerary: [
       ["Arrive in Kochi", "Airport pickup and an evening walk past the fishing nets at Fort Kochi."],
@@ -22,54 +51,22 @@ const PACKAGES = [
     excluded: ["Flights", "Entry tickets", "Lunch and dinner on land"],
   },
   {
-    id: "ladakh", title: "Ladakh", place: "Leh, Nubra, Pangong", region: "India",
-    nights: 6, price: 32900, scene: "mountains", image: "",
-    summary: "High passes, cold desert dunes and a lake that changes colour through the day.",
+    id: "dubai", title: "Dubai", place: "Downtown, Marina, Abu Dhabi", region: "Middle East",
+    nights: 4, price: 549, scene: "skyline", image: "", reel: "", dates: "Private trip, any day of the year",
+    summary: "The skyline, the old souks, a desert evening and a day in Abu Dhabi.",
     itinerary: [
-      ["Arrive in Leh", "A full rest day to adjust to the altitude."],
-      ["Around Leh", "Shanti Stupa, Leh Palace and the old market at an easy pace."],
-      ["Sham Valley", "The Indus and Zanskar confluence, and Alchi monastery."],
-      ["Over Khardung La to Nubra", "Cross the pass and reach the dunes at Hunder by afternoon."],
-      ["Nubra to Pangong", "Follow the Shyok river to a lakeside camp."],
-      ["Back to Leh", "Sunrise at the lake, then return over Chang La."],
-      ["Departure", "Morning transfer to Leh airport."],
+      ["Arrive in Dubai", "Transfer to your hotel and an evening dhow cruise."],
+      ["City day", "Old souks by abra, then Burj Khalifa and the fountain show."],
+      ["Desert safari", "Free morning, then dunes and a barbecue dinner at camp."],
+      ["Abu Dhabi", "Sheikh Zayed Grand Mosque and the Corniche."],
+      ["Departure", "Last shopping stop and airport transfer."],
     ],
-    included: ["4 hotel nights and 2 camp nights", "Breakfast and dinner", "Private car and driver", "Inner line permits"],
-    excluded: ["Flights", "Lunch", "Camel and bike rides"],
+    included: ["4 hotel nights", "Daily breakfast, 2 dinners", "Burj Khalifa ticket", "Desert safari and Abu Dhabi tour"],
+    excluded: ["Flights", "Visa fees", "Tourism tax paid at the hotel"],
   },
   {
-    id: "rajasthan", title: "Rajasthan", place: "Jaipur, Jodhpur, Jaisalmer", region: "India",
-    nights: 7, price: 36800, scene: "desert", image: "",
-    summary: "Three fort cities, ending with a night under canvas in the Thar desert.",
-    itinerary: [
-      ["Arrive in Jaipur", "Pickup and an evening in the bazaars of the old city."],
-      ["Jaipur", "Amber Fort, City Palace and Hawa Mahal."],
-      ["Drive to Jodhpur", "Stop at Pushkar lake on the way."],
-      ["Jodhpur", "Mehrangarh Fort and the blue lanes below it."],
-      ["Drive to Jaisalmer", "Reach the golden city in time for sunset at Gadisar lake."],
-      ["Jaisalmer", "The living fort and the merchants' havelis."],
-      ["Sam sand dunes", "Afternoon camel ride, folk music and a night in a desert camp."],
-      ["Departure", "Transfer to Jaisalmer airport or railway station."],
-    ],
-    included: ["6 hotel nights and 1 desert camp night", "Daily breakfast, dinner at the camp", "Private car and driver", "Camel ride"],
-    excluded: ["Flights and trains", "Monument tickets", "Guide fees"],
-  },
-  {
-    id: "goa", title: "Goa", place: "Candolim, Panjim, Palolem", region: "India",
-    nights: 3, price: 13900, scene: "beach", image: "",
-    summary: "A long weekend split between beach time and the old Portuguese quarter.",
-    itinerary: [
-      ["Arrive in Goa", "Transfer to Candolim, with the evening free on the beach."],
-      ["Old Goa and Panjim", "Basilica of Bom Jesus, then the painted houses of Fontainhas."],
-      ["South Goa", "Day trip to Palolem, with time to swim and kayak."],
-      ["Departure", "Breakfast and airport transfer."],
-    ],
-    included: ["3 hotel nights near the beach", "Daily breakfast", "Two sightseeing days by car", "Airport transfers"],
-    excluded: ["Flights", "Water sports", "Lunch and dinner"],
-  },
-  {
-    id: "bali", title: "Bali", place: "Ubud, Kintamani, Seminyak", region: "International",
-    nights: 6, price: 58500, scene: "terraces", image: "",
+    id: "bali", title: "Bali", place: "Ubud, Kintamani, Seminyak", region: "Asia",
+    nights: 6, price: 479, scene: "terraces", image: "", reel: "", dates: "Private trip, any day of the year",
     summary: "Rice terraces and temples around Ubud, then slow days by the sea.",
     itinerary: [
       ["Arrive in Bali", "Airport pickup and drive to Ubud."],
@@ -84,17 +81,19 @@ const PACKAGES = [
     excluded: ["Flights", "Visa on arrival", "Travel insurance"],
   },
   {
-    id: "dubai", title: "Dubai", place: "Downtown, Marina, Abu Dhabi", region: "International",
-    nights: 4, price: 64900, scene: "skyline", image: "",
-    summary: "The skyline, the old souks, a desert evening and a day in Abu Dhabi.",
+    id: "ladakh", title: "Ladakh", place: "Leh, Nubra, Pangong", region: "Asia",
+    nights: 6, price: 449, scene: "mountains", image: "", reel: "", dates: "Private trip, June to September",
+    summary: "High passes, cold desert dunes and a lake that changes colour through the day.",
     itinerary: [
-      ["Arrive in Dubai", "Transfer to your hotel and an evening dhow cruise."],
-      ["City day", "Old souks by abra, then Burj Khalifa and the fountain show."],
-      ["Desert safari", "Free morning, then dunes and a barbecue dinner at camp."],
-      ["Abu Dhabi", "Sheikh Zayed Grand Mosque and the Corniche."],
-      ["Departure", "Last shopping stop and airport transfer."],
+      ["Arrive in Leh", "A full rest day to adjust to the altitude."],
+      ["Around Leh", "Shanti Stupa, Leh Palace and the old market at an easy pace."],
+      ["Sham Valley", "The Indus and Zanskar confluence, and Alchi monastery."],
+      ["Over Khardung La to Nubra", "Cross the pass and reach the dunes at Hunder by afternoon."],
+      ["Nubra to Pangong", "Follow the Shyok river to a lakeside camp."],
+      ["Back to Leh", "Sunrise at the lake, then return over Chang La."],
+      ["Departure", "Morning transfer to Leh airport."],
     ],
-    included: ["4 hotel nights", "Daily breakfast, 2 dinners", "Burj Khalifa ticket", "Desert safari and Abu Dhabi tour"],
-    excluded: ["Flights", "Visa fees", "Tourism tax paid at the hotel"],
+    included: ["4 hotel nights and 2 camp nights", "Breakfast and dinner", "Private car and driver", "Inner line permits"],
+    excluded: ["Flights", "Lunch", "Camel and bike rides"],
   },
 ];

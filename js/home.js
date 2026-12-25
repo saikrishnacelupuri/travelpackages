@@ -6,7 +6,8 @@ const fields = ["q", "region", "length", "budget", "sort"];
 const LENGTHS = { short: (n) => n <= 4, medium: (n) => n === 5 || n === 6, long: (n) => n >= 7 };
 const SORTS = { "price-low": (a, b) => a.price - b.price, "price-high": (a, b) => b.price - a.price, shortest: (a, b) => a.nights - b.nights };
 
-for (const n of [20000, 40000, 60000]) form.budget.add(new Option(`Up to ${money(n)}`, n));
+for (const region of new Set(PACKAGES.map((p) => p.region))) form.region.add(new Option(region, region));
+for (const n of SITE.budgets) form.budget.add(new Option(`Up to ${money(n)}`, n));
 
 function card(p) {
   return `<li><a class="card" href="package.html?id=${encodeURIComponent(p.id)}">
@@ -14,7 +15,8 @@ function card(p) {
     <h3>${esc(p.title)}</h3>
     <p class="place">${esc(p.place)}</p>
     <p class="summary">${esc(p.summary)}</p>
-    <p class="meta"><span>${duration(p)}</span><span><strong>${money(p.price)}</strong> per person</span></p>
+    <p class="meta"><span>${duration(p)}</span><span>From <strong>${money(p.price)}</strong> per person</span></p>
+    <p class="dates">${esc(p.dates)}</p>
   </a></li>`;
 }
 
@@ -47,5 +49,16 @@ for (const k of fields) {
 form.addEventListener("input", render);
 form.addEventListener("submit", (e) => { e.preventDefault(); render(); });
 document.getElementById("clear").addEventListener("click", () => { form.reset(); render(); form.q.focus(); });
-document.title = `${SITE.name}: holidays planned day by day`;
+
+const more = document.getElementById("more");
+more.addEventListener("click", () => {
+  const open = form.classList.toggle("open");
+  more.setAttribute("aria-expanded", open);
+});
+// Don't hide filters that arrived already set in a shared link.
+if (["region", "length", "budget", "sort"].some((k) => form[k].value)) more.click();
+
+document.getElementById("heading").textContent = SITE.heading;
+document.getElementById("intro").textContent = SITE.intro;
+document.title = `${SITE.name}: ${SITE.heading}`;
 render();
