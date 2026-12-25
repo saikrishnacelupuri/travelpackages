@@ -1,6 +1,6 @@
 # travelpackages
 
-A marketplace where UK travel businesses list their packages with Instagram reels. Travellers browse, then message the seller on Instagram, WhatsApp or email. Built with Next.js, [Clerk](https://clerk.com), Postgres and [Arc](https://github.com/kuratlielia/uiarc) components.
+A marketplace where UK travel businesses list their packages with Instagram reels. Travellers browse, then message the seller on Instagram, WhatsApp or email. Built with Next.js, [Clerk](https://clerk.com), [Supabase](https://supabase.com) and [Arc](https://github.com/kuratlielia/uiarc) components.
 
 ## Run it
 
@@ -15,7 +15,8 @@ Without the settings below, the site shows example packages and selling is off.
 
 Copy `.env.example` to `.env.local` and fill it in, or add the same variables in Vercel:
 
-- `DATABASE_URL`: any Postgres database. `npm run build` creates the tables; for local work run `npm run migrate` with the variable set.
+- `DATABASE_URL`: in Supabase, open Connect and copy the **Transaction pooler** address, with your database password filled in. Vercel can't reach the direct address. `npm run build` creates the tables in a private `marketplace` schema; for local work run `npm run migrate` with the variable set. `POSTGRES_URL` works too.
+- `DATABASE_CA_CERT` (optional): the certificate from Supabase's database settings. Connections are always encrypted; this also checks the server's identity.
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: from the Clerk Dashboard.
 
 To make someone an admin, set their public metadata in the Clerk Dashboard to `{"role": "admin"}`. They can then approve packages at `/admin`.

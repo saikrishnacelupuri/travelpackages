@@ -7,7 +7,7 @@ import type { ManagedTrip, Seller, Trip } from "./types";
 const SELECT = `select t.id, t.slug, t.seller_id as "sellerId", t.status, t.review_note as "reviewNote", t.updated_at::text as version,
   t.title, t.place, t.region, t.nights, t.price, t.scene, t.dates, t.summary, t.reels, t.itinerary, t.included, t.excluded,
   json_build_object('name', s.name, 'town', s.town, 'instagram', s.instagram, 'whatsapp', s.whatsapp, 'email', s.email, 'atol', s.atol) as seller
-  from trip t join seller s on s.user_id = t.seller_id`;
+  from marketplace.trip t join marketplace.seller s on s.user_id = t.seller_id`;
 
 /** Drops the internal fields, so they never reach a public page. */
 const toPublic = ({ id, sellerId, status, reviewNote, version, ...trip }: ManagedTrip): Trip => trip;
@@ -39,5 +39,5 @@ export async function managedTrip(id: string): Promise<ManagedTrip | undefined> 
 }
 
 export async function getSeller(userId: string): Promise<Seller | undefined> {
-  return (await query<Seller>("select name, town, instagram, whatsapp, email, atol from seller where user_id = $1", [userId]))[0];
+  return (await query<Seller>("select name, town, instagram, whatsapp, email, atol from marketplace.seller where user_id = $1", [userId]))[0];
 }

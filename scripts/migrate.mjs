@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 import pg from "pg";
+import { connection, databaseUrl } from "../db/connection.mjs";
 
-const url = process.env.DATABASE_URL;
-if (!url) {
-  console.log("No DATABASE_URL, so the site will show sample trips only.");
+if (!databaseUrl) {
+  console.log("No database address, so the site will show sample trips only.");
 } else {
-  const client = new pg.Client({ connectionString: url });
+  const client = new pg.Client(connection());
   await client.connect();
   try {
     // One statement batch in a transaction; the lock stops two builds colliding.
