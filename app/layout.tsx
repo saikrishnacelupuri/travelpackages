@@ -5,8 +5,7 @@ import "@/components/arc/foundation.css";
 import "./globals.css";
 
 // Loaded from Fontshare rather than stored here, because this repository is public.
-// One stylesheet per font: a combined request can come back with a font missing.
-const FONTS = ["tanker@400", "supreme@400,500,700"].map((font) => `https://api.fontshare.com/v2/css?f[]=${font}&display=swap`);
+const FONT = "https://api.fontshare.com/v2/css?f[]=switzer@400,500,700&display=swap";
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
@@ -21,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" data-arc-density="comfortable">
       <head>
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        {FONTS.map((href) => <link key={href} rel="stylesheet" href={href} precedence="default" />)}
+        <link rel="stylesheet" href={FONT} precedence="default" />
       </head>
       <body>
         <SiteHeader />
