@@ -8,8 +8,7 @@ import { sellerPage } from "@/lib/trips";
 
 type Props = { params: Promise<{ handle: string }> };
 
-export const revalidate = 300;
-export const generateStaticParams = () => [];
+export const dynamic = "force-dynamic";
 
 const find = async (params: Props["params"]) => (await sellerPage((await params).handle)) ?? notFound();
 

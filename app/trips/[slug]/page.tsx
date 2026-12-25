@@ -6,9 +6,7 @@ import { liveTrip } from "@/lib/trips";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 300;
-// Built on first visit, then cached.
-export const generateStaticParams = () => [];
+export const dynamic = "force-dynamic";
 
 const find = async (params: Props["params"]) => (await liveTrip((await params).slug)) ?? notFound();
 

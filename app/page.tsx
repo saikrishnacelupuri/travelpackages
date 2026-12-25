@@ -4,7 +4,7 @@ import { reelsFor } from "@/lib/reels";
 import { SITE } from "@/lib/site";
 import { liveTrips } from "@/lib/trips";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const MAX_REELS = 12;
 

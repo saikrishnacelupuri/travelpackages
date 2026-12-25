@@ -1,6 +1,6 @@
 # travelpackages
 
-A marketplace where UK travel businesses list their packages with Instagram reels. Travellers browse, then message the seller on Instagram, WhatsApp or email. Built with Next.js, [Clerk](https://clerk.com), [Supabase](https://supabase.com) and [Arc](https://github.com/kuratlielia/uiarc) components.
+A marketplace where UK travel businesses list their packages with Instagram reels. Travellers browse, then message the seller on Instagram, WhatsApp or email. Built with Next.js, [Clerk](https://clerk.com), [Cloudflare D1](https://developers.cloudflare.com/d1/) and [Arc](https://github.com/kuratlielia/uiarc) components.
 
 ## Run it
 
@@ -13,11 +13,10 @@ Without the settings below, the site shows example packages and selling is off.
 
 ## Turn on selling
 
-Copy `.env.example` to `.env.local` and fill it in, or add the same variables in Vercel:
+Clerk handles sign-in and Cloudflare D1 holds the packages. The site's public Clerk key is in `.env`.
 
-- `DATABASE_URL`: in Supabase, open Connect and copy the **Transaction pooler** address, with your database password filled in. Vercel can't reach the direct address. `npm run build` creates the tables in a private `marketplace` schema; for local work run `npm run migrate` with the variable set. `POSTGRES_URL` works too.
-- `DATABASE_CA_CERT` (optional): the certificate from Supabase's database settings. Connections are always encrypted; this also checks the server's identity.
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: from the Clerk Dashboard.
+- **On Cloudflare:** add `CLERK_SECRET_KEY` as a secret on the `travelpackages` Worker.
+- **On your computer:** copy `.env.example` to `.env.local`, add the key there, then run `npm run migrate:local` once.
 
 To make someone an admin, set their public metadata in the Clerk Dashboard to `{"role": "admin"}`. They can then approve packages at `/admin`.
 
@@ -39,4 +38,9 @@ The site name, intro and regions are in `lib/site.ts`. Colours and fonts are at 
 
 ## Publish
 
-Vercel builds a preview for every branch and publishes `main`.
+The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare), set up in `wrangler.jsonc`. In Cloudflare, connect this repository to the `travelpackages` Worker with:
+
+- Build command: `npm run build:cloudflare`
+- Deploy command: `npm run deploy`, which also updates the database tables
+
+`npm run preview` runs the Cloudflare version on your computer.
