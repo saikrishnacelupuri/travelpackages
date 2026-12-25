@@ -15,7 +15,7 @@ Then open http://localhost:3000.
 
 1. **Business details:** set the name, Instagram username and currency in `lib/site.ts`. WhatsApp and email are optional extras. Enquiries stay off until you add at least one of the three.
 2. **Trips:** edit `lib/packages.ts`. The trips there are samples, so replace the prices and plans before going live.
-3. **Photos and reels:** put a photo in `public/images/` and set `image: "/images/your-photo.jpg"`, or paste a reel link into `reel`. Without a photo, the trip shows its illustration.
+3. **Photos and reels:** put a photo in `public/images/` and set `image: "/images/your-photo.jpg"`. Without a photo, the trip shows its illustration. Paste Instagram links into `reels` to play them on the trip page and home page. The account and reel must be public, with embedding allowed in Instagram's settings.
 4. **Colours and fonts:** change the settings at the top of `app/globals.css`.
 
 ## How Instagram enquiries work

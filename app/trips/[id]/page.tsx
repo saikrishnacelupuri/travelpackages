@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Enquiry } from "@/components/enquiry";
+import { Reels } from "@/components/reels";
 import { Scene } from "@/components/scene";
 import { duration, money } from "@/lib/format";
 import { PACKAGES } from "@/lib/packages";
+import { parseReel } from "@/lib/reels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,9 +35,9 @@ export default async function TripPage({ params }: Props) {
             <h1>{trip.title}</h1>
             <p className="place">{trip.place}</p>
             <p className="lead">{trip.summary}</p>
-            {trip.reel.startsWith("https://") && <p className="reel"><a href={trip.reel} target="_blank" rel="noopener">Watch the reel on Instagram</a></p>}
           </div>
         </div>
+        <Reels title="Watch the trip" items={trip.reels.map((link, i) => ({ ...parseReel(link), label: `${trip.title} reel ${i + 1}` }))} />
         <h2>Day by day</h2>
         <ol className="days">
           {trip.itinerary.map(([title, detail], i) => (

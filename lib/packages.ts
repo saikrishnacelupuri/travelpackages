@@ -9,7 +9,7 @@ export interface Trip {
   price: number;
   scene: SceneName;
   image: string;
-  reel: string;
+  reels: string[];
   dates: string;
   summary: string;
   itinerary: [title: string, detail: string][];
@@ -23,13 +23,14 @@ export interface Trip {
 // region  any name you like; the region filter is built from these
 // price   starting price per person, a plain number (shown as "From")
 // dates   when it runs, e.g. "Private trip, any day of the year"
-// reel    optional link to the Instagram reel or post about this trip
+// reels   Instagram reel links that play on the trip page and home page,
+//         e.g. ["https://www.instagram.com/reel/ABC123/", "https://www.instagram.com/reel/DEF456/"]
 // scene   built-in illustration: backwaters, mountains, desert, beach, terraces, skyline
 // image   optional photo that replaces the illustration, e.g. "/images/kerala.jpg" (put the file in public/images)
 export const PACKAGES: Trip[] = [
   {
     id: "morocco", title: "Morocco", place: "Marrakech, Atlas Mountains, Agafay", region: "Africa",
-    nights: 3, price: 229, scene: "desert", image: "", reel: "", dates: "Private trip, any day of the year",
+    nights: 3, price: 229, scene: "desert", image: "", reels: [], dates: "Private trip, any day of the year",
     summary: "Marrakech's souks, a day in the Atlas and a night in the Agafay desert.",
     itinerary: [
       ["Arrive in Marrakech", "Airport pickup, then dinner near Jemaa el-Fnaa square."],
@@ -42,7 +43,7 @@ export const PACKAGES: Trip[] = [
   },
   {
     id: "algarve", title: "Algarve", place: "Lagos, Benagil, Faro", region: "Europe",
-    nights: 4, price: 319, scene: "beach", image: "", reel: "", dates: "Private trip, April to October",
+    nights: 4, price: 319, scene: "beach", image: "", reels: [], dates: "Private trip, April to October",
     summary: "Golden cliffs, sea caves and long lunches on Portugal's south coast.",
     itinerary: [
       ["Arrive in Faro", "Airport pickup and transfer to Lagos."],
@@ -56,7 +57,7 @@ export const PACKAGES: Trip[] = [
   },
   {
     id: "kerala", title: "Kerala", place: "Kochi, Munnar, Alleppey", region: "Asia",
-    nights: 5, price: 389, scene: "backwaters", image: "", reel: "", dates: "Private trip, any day of the year",
+    nights: 5, price: 389, scene: "backwaters", image: "", reels: [], dates: "Private trip, any day of the year",
     summary: "Tea hills first, then a night on a houseboat drifting through the backwaters.",
     itinerary: [
       ["Arrive in Kochi", "Airport pickup and an evening walk past the fishing nets at Fort Kochi."],
@@ -71,7 +72,7 @@ export const PACKAGES: Trip[] = [
   },
   {
     id: "dubai", title: "Dubai", place: "Downtown, Marina, Abu Dhabi", region: "Middle East",
-    nights: 4, price: 549, scene: "skyline", image: "", reel: "", dates: "Private trip, any day of the year",
+    nights: 4, price: 549, scene: "skyline", image: "", reels: [], dates: "Private trip, any day of the year",
     summary: "The skyline, the old souks, a desert evening and a day in Abu Dhabi.",
     itinerary: [
       ["Arrive in Dubai", "Transfer to your hotel and an evening dhow cruise."],
@@ -85,7 +86,7 @@ export const PACKAGES: Trip[] = [
   },
   {
     id: "bali", title: "Bali", place: "Ubud, Kintamani, Seminyak", region: "Asia",
-    nights: 6, price: 479, scene: "terraces", image: "", reel: "", dates: "Private trip, any day of the year",
+    nights: 6, price: 479, scene: "terraces", image: "", reels: [], dates: "Private trip, any day of the year",
     summary: "Rice terraces and temples around Ubud, then slow days by the sea.",
     itinerary: [
       ["Arrive in Bali", "Airport pickup and drive to Ubud."],
@@ -101,7 +102,7 @@ export const PACKAGES: Trip[] = [
   },
   {
     id: "ladakh", title: "Ladakh", place: "Leh, Nubra, Pangong", region: "Asia",
-    nights: 6, price: 449, scene: "mountains", image: "", reel: "", dates: "Private trip, June to September",
+    nights: 6, price: 449, scene: "mountains", image: "", reels: [], dates: "Private trip, June to September",
     summary: "High passes, cold desert dunes and a lake that changes colour through the day.",
     itinerary: [
       ["Arrive in Leh", "A full rest day to adjust to the altitude."],
